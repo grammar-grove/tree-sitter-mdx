@@ -1,0 +1,186 @@
+================
+Imports and exports
+================
+
+import Chart from './chart'
+import {a, b as c} from 'd'
+
+export const meta = {title: 'x'}
+
+---
+
+(document
+  (section
+    (import_statement
+      (import_clause
+        (identifier))
+      (string
+        (string_fragment)))
+    (import_statement
+      (import_clause
+        (named_imports
+          (import_specifier
+            (identifier))
+          (import_specifier
+            (identifier)
+            (identifier))))
+      (string
+        (string_fragment)))
+    (export_statement
+      (lexical_declaration
+        (variable_declarator
+          (identifier)
+          (object
+            (pair
+              (property_identifier)
+              (string
+                (string_fragment)))))))))
+
+================
+Block elements and expressions
+================
+
+<Chart data={[1, 2]} open />
+
+{/* a comment */}
+
+<Note kind="info">
+  body
+</Note>
+
+---
+
+(document
+  (section
+    (jsx_self_closing_element
+      (identifier)
+      (jsx_attribute
+        (property_identifier)
+        (jsx_expression
+          (array
+            (number)
+            (number))))
+      (jsx_attribute
+        (property_identifier)))
+    (jsx_expression
+      (comment))
+    (jsx_element
+      (jsx_opening_element
+        (identifier)
+        (jsx_attribute
+          (property_identifier)
+          (string
+            (string_fragment))))
+      (jsx_text)
+      (jsx_closing_element
+        (identifier)))))
+
+================
+Elements and expressions in a line
+================
+
+Hello <b>bold</b> {props.name}, see <Link to="/x">here</Link>.
+
+# Version {meta.version}
+
+---
+
+(document
+  (section
+    (paragraph
+      (markdown_inline
+        (jsx_element
+          (jsx_opening_element
+            (identifier))
+          (jsx_text)
+          (jsx_closing_element
+            (identifier)))
+        (jsx_expression
+          (member_expression
+            (identifier)
+            (property_identifier)))
+        (jsx_element
+          (jsx_opening_element
+            (identifier)
+            (jsx_attribute
+              (property_identifier)
+              (string
+                (string_fragment))))
+          (jsx_text)
+          (jsx_closing_element
+            (identifier))))))
+  (section
+    (atx_heading
+      (atx_h1_marker)
+      (markdown_inline
+        (jsx_expression
+          (member_expression
+            (identifier)
+            (property_identifier)))))))
+
+================
+Layout export
+================
+
+export default function Layout({children}) {
+  return <div>{children}</div>
+}
+
+---
+
+(document
+  (section
+    (export_statement
+      (function_declaration
+        (identifier)
+        (formal_parameters
+          (object_pattern
+            (shorthand_property_identifier_pattern)))
+        (statement_block
+          (return_statement
+            (jsx_element
+              (jsx_opening_element
+                (identifier))
+              (jsx_expression
+                (identifier))
+              (jsx_closing_element
+                (identifier)))))))))
+
+================
+Comments
+================
+
+{/** stars **/}
+
+export default function A() {
+  // line
+  return 1 // trailing
+}
+
+export const a = 1 // c
+
+See https://example.com//path and src/**/*.js here.
+
+---
+
+(document
+  (section
+    (jsx_expression
+      (comment))
+    (export_statement
+      (function_declaration
+        (identifier)
+        (formal_parameters)
+        (statement_block
+          (comment)
+          (return_statement
+            (number)
+            (comment)))))
+    (export_statement
+      (lexical_declaration
+        (variable_declarator
+          (identifier)
+          (number))
+        (comment)))
+    (paragraph
+      (markdown_inline))))

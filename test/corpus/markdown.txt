@@ -1,0 +1,179 @@
+================
+Headings and inline text
+================
+
+# Title
+
+## Sub `code`
+
+Some *emphasis* and **strong** text &amp; more.
+
+---
+
+(document
+  (section)
+  (section
+    (atx_heading
+      (atx_h1_marker)
+      (markdown_inline))
+    (section
+      (atx_heading
+        (atx_h2_marker)
+        (markdown_inline
+          (code_span
+            (code_span_delimiter)
+            (code_span_content)
+            (code_span_delimiter))))
+      (paragraph
+        (markdown_inline)))))
+
+================
+Blocks interrupt a paragraph
+================
+
+text
+# Heading
+text
+- item
+
+text
+```js
+run();
+```
+text
+> quote
+
+---
+
+(document
+  (section
+    (paragraph
+      (markdown_inline)))
+  (section
+    (atx_heading
+      (atx_h1_marker)
+      (markdown_inline))
+    (paragraph
+      (markdown_inline))
+    (list
+      (list_item
+        (list_marker_minus)
+        (paragraph
+          (markdown_inline)
+          (block_continuation))))
+    (paragraph
+      (markdown_inline))
+    (fenced_code_block
+      (fenced_code_block_delimiter)
+      (info_string
+        (language))
+      (block_continuation)
+      (code_fence_content
+        (block_continuation))
+      (fenced_code_block_delimiter))
+    (paragraph
+      (markdown_inline))
+    (block_quote
+      (block_quote_marker)
+      (paragraph
+        (markdown_inline)))))
+
+================
+Code span at the start of a continuation line
+================
+
+Raise the version in
+`tree-sitter.json` and push.
+
+---
+
+(document
+  (section
+    (paragraph
+      (markdown_inline
+        (code_span
+          (code_span_delimiter)
+          (code_span_content)
+          (code_span_delimiter))))))
+
+================
+Fence after a paragraph and an element
+================
+
+text
+
+<p>body</p>
+
+```
+y
+```
+
+## After
+
+---
+
+(document
+  (section
+    (paragraph
+      (markdown_inline))
+    (jsx_element
+      (jsx_opening_element
+        (identifier))
+      (jsx_text)
+      (jsx_closing_element
+        (identifier)))
+    (fenced_code_block
+      (fenced_code_block_delimiter)
+      (block_continuation)
+      (code_fence_content
+        (block_continuation))
+      (fenced_code_block_delimiter)))
+  (section
+    (atx_heading
+      (atx_h2_marker)
+      (markdown_inline))))
+
+================
+Lists, table and frontmatter
+================
+
+---
+title: x
+---
+
+1. one
+2. two
+
+| a | b |
+|---|---|
+| 1 | 2 |
+
+---
+
+(document
+  (section
+    (thematic_break)
+    (setext_heading
+      (paragraph
+        (markdown_inline))
+      (setext_h2_underline))
+    (list
+      (list_item
+        (list_marker_dot)
+        (paragraph
+          (markdown_inline)))
+      (list_item
+        (list_marker_dot)
+        (paragraph
+          (markdown_inline)
+          (block_continuation))))
+    (pipe_table
+      (pipe_table_header
+        (pipe_table_cell)
+        (pipe_table_cell))
+      (pipe_table_delimiter_row
+        (pipe_table_delimiter_cell)
+        (pipe_table_delimiter_cell))
+      (pipe_table_row
+        (pipe_table_cell)
+        (pipe_table_cell)))))
